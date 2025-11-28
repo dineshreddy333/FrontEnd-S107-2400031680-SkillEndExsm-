@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload & Preview</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+        #preview {
+            width: 150px;
+            height: 150px;
+            border: 1px solid #aaa;
+            margin-top: 10px;
+            object-fit: cover;
+            display: none;
+        }
+        #removeBtn {
+            margin-top: 10px;
+            padding: 6px 12px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Profile Picture Upload</h2>
+
+    <input type="file" id="imageInput" accept="image/*"><br><br>
+
+    <img id="preview" src="" alt="Image Preview">
+    <br>
+    <button id="removeBtn">Remove Image</button>
+
+    <script>
+        const input = document.getElementById("imageInput");
+        const preview = document.getElementById("preview");
+        const removeBtn = document.getElementById("removeBtn");
+
+        // Load saved image (from local storage)
+        const savedImage = localStorage.getItem("profilePic");
+        if (savedImage) {
+            preview.src = savedImage;
+            preview.style.display = "block";
+            removeBtn.style.display = "inline-block";
+        }
+
+        // When user selects a new image
+        input.addEventListener("change", function () {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+
+                    // Save image to local storage
+                    localStorage.setItem("profilePic", e.target.result);
+
+                    removeBtn.style.display = "inline-block";
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Remove image button
+        removeBtn.addEventListener("click", function () {
+            localStorage.removeItem("profilePic");
+            preview.style.display = "none";
+            preview.src = "";
+            removeBtn.style.display = "none";
+        });
+    </script>
+
+</body>
+</html>
